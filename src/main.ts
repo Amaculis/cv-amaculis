@@ -678,7 +678,30 @@ function updateCamera(dt: number) {
   pipeline.setFocus(focusDepth);
 }
 
+/**
+ * The contact shadow is a child of its object, so when the object lifts and tilts on hover it would
+ * lift and tilt too and show up as a floating dark slab. Undo that: keep it flat on the desk.
+ */
+const flatShadowQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
+const shadowQ = new THREE.Quaternion();
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+const shadowsOf = new Map<THREE.Object3D, THREE.Object3D[]>();
+function groundShadows() {
+  for (const root of Object.values(items)) {
+    let list = shadowsOf.get(root);
+    if (!list) shadowsOf.set(root, (list = root.children.filter((o) => o.userData.contactShadow)));
+    if (!list.length) continue;
+    const lift = root.position.y - (root.userData.baseY ?? 0);
+    shadowQ.setFromAxisAngle(Z_AXIS, -root.rotation.z).multiply(flatShadowQ);
+    for (const s of list) {
+      s.position.y = 0.0004 - lift;
+      s.quaternion.copy(shadowQ);
+    }
+  }
+}
+
 function renderFrame(time: number) {
+  groundShadows();
   dust.mat.uniforms.uTime.value = time;
   steam.update(time);
   candle.update(time);

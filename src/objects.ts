@@ -37,6 +37,7 @@ export function contactShadow(w: number, d: number, opacity = 0.6) {
   m.position.y = 0.0004;
   m.renderOrder = -1;
   m.raycast = () => {}; // never steals clicks
+  m.userData.contactShadow = true; // main.ts keeps it flat on the desk while its object lifts on hover
   return m;
 }
 
