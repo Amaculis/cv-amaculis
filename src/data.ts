@@ -6,13 +6,15 @@ export interface Project {
   title: string;
   /** One-line pitch shown on the printout / icon tooltip. */
   tagline: string;
+  /** The one result worth reading first, on the plain page. */
+  headline?: string;
   /** Longer description paragraphs. */
   description: string[];
   highlights: string[];
   stack: string[];
   /** Big numbers shown on the printout, optional. */
   stats?: { value: string; label: string }[];
-  images?: { src: string; caption: string }[];
+  images?: { src: string; caption: string; /** a dark screenshot or recording, shown as a screen rather than a printed sheet */ screen?: boolean }[];
   repo: string;
   year: string;
   kind: string;
@@ -33,19 +35,19 @@ export const TAGS: Record<string, string> = {
 };
 
 export const profile = {
-  // TODO: replace with your real name if you want it on the page.
-  name: 'Amaculis',
+  name: 'Artjoms Maculis',
   handle: 'Amaculis',
   role: 'Software Engineer · Cybersecurity',
-  education: 'MSc Cybersecurity — Riga Technical University',
+  education: 'MSc Cybersecurity and BSc — University of Latvia',
   location: 'Riga, Latvia',
   summary:
     'I build systems that have to be correct and secure by default: guardrails for AI agents, ' +
     'decentralised identity, route optimisation and audit-grade backends.',
   links: [
+    // GitHub stays first: the laptop's dock and Finder use links[0]
     { label: 'GitHub', href: 'https://github.com/Amaculis' },
-    // { label: 'Email', href: 'mailto:you@example.com' },
-    // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/...' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/artjoms-maculis-65588a241/' },
+    { label: 'Email', href: 'mailto:artjoms.maculis@gmail.com' },
   ],
   skills: {
     Languages: ['Python', 'Go', 'Java', 'TypeScript', 'C#', 'Solidity', 'SQL'],
@@ -63,6 +65,7 @@ export const projects: Project[] = [
     id: 'agentwarden',
     tags: ['Security'],
     title: 'AgentWarden',
+    headline: '0 of 147 red-team attacks got through.',
     tagline: 'A semantic firewall between your AI coding agent and your machine.',
     description: [
       'Coding agents run shell commands, edit files and browse the web, and anything they read can carry instructions. ' +
@@ -84,8 +87,8 @@ export const projects: Project[] = [
       { value: '87.5%', label: 'decided locally' },
     ],
     images: [
-      { src: img('agentwarden-demo.gif'), caption: 'A planted instruction tries to send .env to a URL. The hook blocks it.' },
-      { src: img('agentwarden-how.png'), caption: 'Rules → local Llama → Muse Spark, plus an injection scanner on every read.' },
+      { src: img('agentwarden-demo.gif'), caption: 'A planted instruction tries to send .env to a URL. The hook blocks it.', screen: true },
+      { src: img('agentwarden-how.png'), caption: 'Rules → local Llama → Muse Spark, plus an injection scanner on every read.', screen: true },
     ],
     repo: gh('AgentWarden'),
     year: '2026',
@@ -98,6 +101,7 @@ export const projects: Project[] = [
     id: 'fleet-planner',
     tags: ['Backend', 'Security'],
     title: 'Fleet Planner',
+    headline: 'Double-booking is impossible: the database itself refuses it.',
     tagline: 'Trip planning and bus/driver assignment for a passenger bus company.',
     description: [
       'Internal system for dispatchers to plan trips and assign buses and drivers on a timeline. Roles: admin, dispatcher and driver (the driver view is a PWA).',
@@ -127,6 +131,7 @@ export const projects: Project[] = [
     id: 'food-delivery',
     tags: ['Optimisation', 'Backend'],
     title: 'Food Delivery Optimizer',
+    headline: 'Routes follow real roads from OpenStreetMap, not straight lines.',
     tagline: 'Vehicle routing on real Latvian roads with a constraint solver.',
     description: [
       'A Spring Boot web application that assigns orders to delivery vehicles and plans their routes to minimise total travel time and distance.',
@@ -150,6 +155,7 @@ export const projects: Project[] = [
     id: 'did-revocation',
     tags: ['Research', 'Security'],
     title: 'DID Offline Revocation',
+    headline: 'The hybrid keeps false acceptance under 1% almost everywhere.',
     tagline: 'How fast does a revoked credential stop working when verifiers are offline? A simulator that answers it. Master’s thesis research.',
     description: [
       'In Self-Sovereign Identity (SSI) systems a verifier must know whether a credential has been revoked. The standard StatusList approach assumes the verifier can reach the issuer, which breaks down for devices that are often offline or never connected at all.',
@@ -160,7 +166,7 @@ export const projects: Project[] = [
       'Metrics: false acceptance rate, propagation delay (mean / p95), coverage, bandwidth and storage per node',
       'Parallel 1D and 2D parameter sweeps with adaptive seeding at high-variance points, 95 % CI plots',
       'Scaling tests up to 1,000,000 nodes',
-      'Master’s thesis, Riga Technical University, Cybersecurity',
+      'Master’s thesis, University of Latvia, Cybersecurity',
     ],
     stats: [
       { value: '4', label: 'strategies' },
@@ -182,6 +188,7 @@ export const projects: Project[] = [
     id: 'pharma-chain',
     tags: ['Blockchain', 'Backend'],
     title: 'Pharma Integrity Ledger',
+    headline: 'Only a hash and a timestamp ever leave the company.',
     tagline: 'Tamper-proof audit trail for pharmaceutical manufacturing, anchored on a private blockchain.',
     description: [
       'Drug makers (MAH) and contract manufacturers (CMO) need to prove that production, packaging and quality-control records were never altered, without handing their data to anyone. This system makes that provable and cheaper to audit.',
@@ -204,6 +211,7 @@ export const projects: Project[] = [
     id: 'vrp-annealing',
     tags: ['Optimisation', 'Research'],
     title: 'VRP · Simulated Annealing',
+    headline: 'A metaheuristic written by hand, no solver library.',
     tagline: 'Fuel-limited vehicle routing solved with a hand-written metaheuristic.',
     description: [
       'Coursework for Practical Combinatorial Optimisation. Generates random delivery points and searches for routes for one or more vehicles, each with a fuel limit, visiting as many points as possible with minimal distance.',

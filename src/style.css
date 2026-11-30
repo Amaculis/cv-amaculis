@@ -10,11 +10,13 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; overflow-x: hidden; }
+/* the desk is interactive: the page may only scroll while the desk is at rest */
+html.locked { overflow: hidden; }
+
 html, body {
   margin: 0;
-  height: 100%;
-  overflow: hidden;
-  background: #14110f;
+  background: #0a0d12;
   font-family: var(--font);
   color: #eee;
   -webkit-font-smoothing: antialiased;
@@ -26,7 +28,7 @@ html, body {
   width: 100vw;
   height: 100dvh;
   display: block;
-  touch-action: none;
+  touch-action: pan-y; /* a vertical swipe scrolls to the plain page */
 }
 
 /* ------------------------------------------------ cinematic intro: letterbox + title card */

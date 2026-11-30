@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Amaculis — Desk</title>
-    <meta name="description" content="Interactive CV: a photorealistic desk with a laptop and project files by Amaculis." />
+    <title>Artjoms Maculis — Software Engineer, Cybersecurity</title>
+    <meta name="description" content="Artjoms Maculis, software engineer (cybersecurity), Riga. Interactive 3D desk CV with a plain readable version: projects, skills and contact." />
     <meta name="theme-color" content="#14110f" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -19,7 +19,7 @@
 
     <div id="loader" role="status">
       <div class="loader-inner">
-        <p class="loader-name">Amaculis</p>
+        <p class="loader-name">Artjoms Maculis</p>
         <p class="loader-sub">Setting up the desk…</p>
         <div class="bar"><i></i></div>
       </div>
@@ -28,8 +28,15 @@
     <div class="letterbox top" aria-hidden="true"></div>
     <div class="letterbox bottom" aria-hidden="true"></div>
     <div id="title" aria-hidden="true">
-      <p class="t-name">Amaculis</p>
+      <p class="t-name">Artjoms Maculis</p>
       <p class="t-role">Software Engineer · Cybersecurity</p>
+    </div>
+
+    <div id="veil" aria-hidden="true"></div>
+    <div id="hero" aria-hidden="true"></div>
+    <div id="cues">
+      <button id="readcue" type="button">Read as a page</button>
+      <a id="ghcue" href="https://github.com/Amaculis" target="_blank" rel="noopener">Go to GitHub</a>
     </div>
 
     <div id="tooltip" aria-hidden="true"></div>
@@ -48,7 +55,10 @@
     <!-- Laptop OS, positioned over the 3D display -->
     <div id="os" aria-label="Portfolio OS"><div class="os-screen"></div></div>
 
-    <noscript>This CV is an interactive 3D page and needs JavaScript. Projects: https://github.com/Amaculis</noscript>
-    <script type="module" src="/src/main.ts"></script>
+    <!-- The plain, scrolling version of the CV (filled in by page.ts) -->
+    <main id="page"></main>
+
+    <noscript>This CV needs JavaScript. Projects and code: https://github.com/Amaculis. Contact: artjoms.maculis@gmail.com</noscript>
+    <script type="module" src="/src/boot.ts"></script>
   </body>
 </html>

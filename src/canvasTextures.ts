@@ -302,6 +302,7 @@ export function createBusinessCardTexture(renderer: THREE.WebGLRenderer) {
   ctx.font = `400 32px ${MONO}`;
   ctx.fillStyle = '#e6e6e6';
   ctx.fillText('github.com/' + profile.handle, 70, 450);
+  ctx.fillText(profile.links.find((l) => l.href.startsWith('mailto:'))?.href.slice(7) ?? '', 70, 395);
   ctx.fillStyle = '#8a8a8a';
   ctx.fillText(profile.location, 70, 505);
   return toTexture(c, renderer);

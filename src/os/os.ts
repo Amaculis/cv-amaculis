@@ -1,6 +1,6 @@
 import './os.css';
 import { profile, projects, TAGS, type Project } from '../data';
-import { aboutBody, esc, projectBody } from '../content';
+import { aboutBody, displayHref, esc, extAttrs, projectBody } from '../content';
 import { GLYPHS, ICONS, WALLPAPER, docIcon, folderIcon, svgUrl } from './assets';
 
 const EASE_OUT = 'cubic-bezier(0.2, 0.9, 0.25, 1)';
@@ -585,7 +585,7 @@ export class PortfolioOS {
       {
         t: 'Currently',
         d: 'Monday',
-        html: `<h1>Currently</h1><ul><li>Finishing an MSc in Cybersecurity at Riga Technical University</li><li>Building <b>AgentWarden</b>, a semantic firewall for AI coding agents</li><li>Open to roles in security engineering and backend</li></ul>`,
+        html: `<h1>Currently</h1><ul><li>Building <b>AgentWarden</b>, a semantic firewall for AI coding agents</li><li>Open to roles in security engineering and backend</li></ul>`,
       },
     ];
     const win = this.openWindow({
@@ -627,11 +627,11 @@ export class PortfolioOS {
         <h1>${esc(profile.name)}</h1>
         <p class="ct-role">${esc(profile.role)}</p>
         <dl>
-          ${profile.links.map((l) => `<dt>${esc(l.label.toLowerCase())}</dt><dd><a href="${l.href}" target="_blank" rel="noopener">${esc(l.href.replace(/^https?:\/\//, ''))}</a></dd>`).join('')}
+          ${profile.links.map((l) => `<dt>${esc(l.label.toLowerCase())}</dt><dd><a href="${l.href}"${extAttrs(l.href)}>${esc(displayHref(l.href))}</a></dd>`).join('')}
           <dt>location</dt><dd>${esc(profile.location)}</dd>
           <dt>education</dt><dd>${esc(profile.education)}</dd>
         </dl>
-        <div class="ct-actions">${profile.links.map((l) => `<a class="tb-pill" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ${GLYPHS.ext}</a>`).join('')}</div>
+        <div class="ct-actions">${profile.links.map((l) => `<a class="tb-pill" href="${l.href}"${extAttrs(l.href)}>${esc(l.label)} ${GLYPHS.ext}</a>`).join('')}</div>
       </div>`,
     });
   }
@@ -688,7 +688,7 @@ export class PortfolioOS {
           Object.entries(profile.skills).forEach(([k, v]) => print(`${k}: ${v.join(', ')}`));
           break;
         case 'contact':
-          profile.links.forEach((l) => print(`${l.label}: ${l.href}`));
+          profile.links.forEach((l) => print(`${l.label}: ${displayHref(l.href)}`));
           break;
         case 'clear':
           out.innerHTML = '';

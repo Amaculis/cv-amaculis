@@ -23,6 +23,7 @@ import { createHand, POSES } from './hand';
 import { createDust, createLightShaft, createPipeline, createSteam } from './fx';
 import { createRoom } from './room';
 import { UI } from './ui';
+import { view } from './view';
 
 const BASE = import.meta.env.BASE_URL;
 // With "reduce motion" on (e.g. Windows animation effects off) only the ambient motion — handheld drift and mouse parallax — is dropped.
@@ -686,7 +687,7 @@ function renderFrame(time: number) {
   pipeline.render(time);
 }
 
-let frames = 0, slowFrames = 0, last = performance.now(), degraded = false;
+let frames = 0, slowFrames = 0, last = performance.now(), degraded = false, scrollLocked = true;
 const trace: number[][] | null = location.search.includes('debug') ? [] : null;
 
 // Driven by GSAP's ticker so tweens update before the frame that draws them.
@@ -694,7 +695,15 @@ gsap.ticker.add(() => {
   const now = performance.now();
   const dtMs = now - last;
   last = now;
+  // the page below the desk may scroll only while the desk is at rest
+  const lockScroll = state !== 'desk';
+  if (lockScroll !== scrollLocked) {
+    scrollLocked = lockScroll;
+    document.documentElement.classList.toggle('locked', lockScroll);
+    if (lockScroll && scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
+  }
   if (state === 'laptop') return; // the HTML OS covers the screen and nothing moves
+  if (!view.hero) return; // the page has covered the desk completely: save the GPU
   updateCamera(Math.min(dtMs, 50) / 1000);
   smoke.update(Math.min(dtMs, 50) / 1000);
   renderFrame(now / 1000);

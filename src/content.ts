@@ -3,6 +3,11 @@ import { profile, type Project } from './data';
 export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
+/** A link as people read it: no scheme, no www, no trailing slash. */
+export const displayHref = (h: string) => h.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+/** Web links open in a new tab; mail links must not. */
+export const extAttrs = (h: string) => (h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"');
+
 /** Project write-up, shared by the paper sheet on the desk and the README viewer in the laptop. */
 export function projectBody(p: Project) {
   return `
@@ -45,7 +50,7 @@ export function aboutBody() {
       .join('')}
     <h2>Contact</h2>
     <div class="chips links">${profile.links
-      .map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
+      .map((l) => `<a class="btn" href="${l.href}"${extAttrs(l.href)}>${esc(l.label)} ↗</a>`)
       .join('')}</div>
   `;
 }
